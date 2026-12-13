@@ -633,7 +633,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col text-[#f7d070]">
       {/* Top Bar Contract: Zone 1 (Brand) — Zone 2 (Nav Links) — Zone 3 (Primary Actions) */}
       <header className="w-full border-b border-[#d4af37]/25 bg-[#080314]/90 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-4 flex-wrap gap-y-2">
           <a
             href="#arena"
             className="font-display text-lg sm:text-xl font-bold tracking-wide text-[#ffd700] whitespace-nowrap shrink-0"
@@ -668,7 +668,7 @@ export default function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
             <button
               type="button"
               onClick={handleToggleMute}
