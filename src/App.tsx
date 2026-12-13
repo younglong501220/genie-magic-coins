@@ -59,6 +59,16 @@ export default function App() {
 
   // UI & Stage State
   const [currentStageIndex, setCurrentStageIndex] = useState<number>(0);
+  // 手機上「寶藏圖鑑與計分規則」「尋寶許願紀錄」預設收起，避免頁面太長；電腦版一律展開
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === '#compendium' || window.location.hash === '#records') setGuideOpen(true);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
   const currentStage = STAGES[currentStageIndex];
 
   const [score, setScore] = useState<number>(0);
@@ -632,7 +642,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col text-[#f7d070]">
       {/* Top Bar Contract: Zone 1 (Brand) — Zone 2 (Nav Links) — Zone 3 (Primary Actions) */}
-      <header className="w-full border-b border-[#d4af37]/25 bg-[#080314]/90 backdrop-blur-md sticky top-0 z-30">
+      <header data-lf="static" className="w-full border-b border-[#d4af37]/25 bg-[#080314]/90 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-4 flex-wrap gap-y-2">
           <a
             href="#arena"
@@ -700,6 +710,7 @@ export default function App() {
         >
           <div
             id="game-container"
+            data-lf="frame"
             className="relative w-full max-w-[460px] aspect-[9/13] bg-[#080314] shadow-[0_0_35px_rgba(243,156,18,0.38),0_0_10px_rgba(0,240,255,0.2)] border-2 border-[#d4af37] rounded-2xl overflow-hidden flex flex-col touch-none"
           >
             {/* 頂部 HUD 狀態列 */}
@@ -973,10 +984,20 @@ export default function App() {
             </div>
           </div>
 
+          {/* 手機上的收合鈕（電腦版不顯示） */}
+          <button
+            type="button"
+            onClick={() => setGuideOpen((v) => !v)}
+            aria-expanded={guideOpen}
+            className="lg:hidden w-full min-h-[44px] rounded-xl border border-[#d4af37]/40 bg-[#100721]/90 text-[#f3d98a] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {guideOpen ? '收起寶藏圖鑑與許願紀錄 ▲' : '展開寶藏圖鑑與許願紀錄 ▼'}
+          </button>
+
           {/* 03. 寶藏圖鑑與計分規則 */}
           <div
             id="compendium"
-            className="bg-[#100721]/90 border border-[#d4af37]/25 rounded-xl p-5 sm:p-6"
+            className={`bg-[#100721]/90 border border-[#d4af37]/25 rounded-xl p-5 sm:p-6 ${guideOpen ? '' : 'hidden lg:block'}`}
           >
             <h2 className="text-lg font-bold text-[#ffd700] mb-3">
               03. 寶藏圖鑑與物理規則
@@ -1036,7 +1057,7 @@ export default function App() {
           {/* 04. 尋寶許願紀錄 */}
           <div
             id="records"
-            className="bg-[#100721]/90 border border-[#d4af37]/25 rounded-xl p-5 sm:p-6"
+            className={`bg-[#100721]/90 border border-[#d4af37]/25 rounded-xl p-5 sm:p-6 ${guideOpen ? '' : 'hidden lg:block'}`}
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <h2 className="text-lg font-bold text-[#ffd700]">
