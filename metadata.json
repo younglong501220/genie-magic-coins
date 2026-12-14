@@ -1,8 +1,0 @@
-{
-  "name": "Genie's Magic Coins",
-  "description": "An enchanting, single-file browser game featuring fluid canvas graphics and magical sound effects for an Aladdin-inspired adventure.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
